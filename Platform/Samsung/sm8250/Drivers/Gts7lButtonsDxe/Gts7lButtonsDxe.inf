@@ -1,0 +1,45 @@
+# Gts7lButtonsDxe.inf: Tab S7 (SM-T870) physical buttons as
+# SimpleTextIn/Ex. VOL+ = PM8150L GPIO3, VOL-/Power = PM8150 PON
+# RESIN/KPDPWR, polled over the SPMI PMIC arbiter. See the .c
+# header for hardware evidence and the consumer contract.
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Gts7lButtonsDxe
+  FILE_GUID                      = d16d44a8-087c-4f47-b435-9c636463a83d
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = Gts7lButtonsDxeInitialize
+
+[Sources.common]
+  Gts7lButtonsDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid       ## PRODUCES
+  gEfiSimpleTextInProtocolGuid     ## PRODUCES
+  gEfiSimpleTextInputExProtocolGuid ## PRODUCES
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+
+# Dispatch after ConSplitter (which produces the first
+# SimpleTextIn): PlatformBootManagerLib adds SimpleTextInputEx
+# handles[1] to ConIn, assuming handles[0] is the ConSplitter
+# virtual handle. Same Depex as the BSP ButtonsDxe binary.
+[Depex]
+  gEfiSimpleTextInProtocolGuid
