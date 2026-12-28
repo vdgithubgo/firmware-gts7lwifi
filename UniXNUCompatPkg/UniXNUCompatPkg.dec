@@ -1,0 +1,24 @@
+## @file
+#  Compatibility package for grafting UniXNU modules onto the
+#  edk2-msm edk2 vintage (no MdePkg BaseFdtLib / FdtLib.h).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION = 0x00010019
+  PACKAGE_NAME      = UniXNUCompatPkg
+  PACKAGE_GUID      = 7E5A2C41-9B3D-4F6E-A8C1-2D4B6E8F0A13
+  PACKAGE_VERSION   = 0.1
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  ##  @libraryclass  BaseFdtLib wrapper API over EmbeddedPkg libfdt.
+  FdtLib|Include/Library/FdtLib.h
+
+[Guids]
+  ## Linux initrd media device path GUID (upstream MdePkg.dec in newer
+  ## edk2; absent in this vintage). UniXNULib references it.
+  gLinuxEfiInitrdMediaGuid = { 0x5568e427, 0x68fc, 0x4f3d, { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } }
