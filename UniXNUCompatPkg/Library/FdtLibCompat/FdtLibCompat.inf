@@ -1,0 +1,23 @@
+## @file
+#  FdtLib (BaseFdtLib wrapper API) over EmbeddedPkg libfdt.
+#  Consuming components must also link the libfdt objects:
+#    NULL|EmbeddedPkg/Library/FdtLib/FdtLib.inf
+#  in their DSC component override (see gts7lwifi.dsc).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION    = 0x00010019
+  BASE_NAME      = FdtLibCompat
+  FILE_GUID      = 3C8E1A57-6D2B-4A9F-B5E4-8F1C3D6A9B02
+  MODULE_TYPE    = BASE
+  VERSION_STRING = 0.1
+  LIBRARY_CLASS  = FdtLib|DXE_DRIVER UEFI_APPLICATION UEFI_DRIVER
+
+[Sources]
+  FdtLibCompat.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  UniXNUCompatPkg/UniXNUCompatPkg.dec
