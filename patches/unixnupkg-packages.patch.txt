@@ -1,0 +1,17 @@
+UniXNUPkg is copied (not symlinked) into the edk2-msm root and three
+INFs gain two [Packages] lines, because this edk2 vintage keeps
+gFdtTableGuid in EmbeddedPkg.dec and has no FdtLib class/header
+(UniXNUCompatPkg provides it). Library INF [Packages] cannot be
+overridden from the DSC, hence the copy. DarwinBootPkg stays a
+symlink (its INF needs only MdePkg + UniXNUPkg decs).
+
+Application/UniXNU/UniXNU.inf, Driver/UniXNURamDiskDxe/
+UniXNURamDiskDxe.inf, Library/UniXNULib/UniXNULib.inf each:
+  [Packages]
++   EmbeddedPkg/EmbeddedPkg.dec
++   UniXNUCompatPkg/UniXNUCompatPkg.dec
+
+DarwinBootPkg is likewise copied; Driver/DarwinBoot.inf gains
+  [Packages]
++   ArmPkg/ArmPkg.dec
+(Entry.S includes <AsmMacroLib.h> from ArmPkg.)
